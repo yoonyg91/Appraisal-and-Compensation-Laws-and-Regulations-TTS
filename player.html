@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="법조문">
+<meta name="theme-color" content="#111113">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23111113'/%3E%3Crect x='22' y='22' width='136' height='136' rx='26' fill='%231c1c21' stroke='%23ffd43b' stroke-width='4'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='78' font-weight='700' font-family='-apple-system,sans-serif' fill='%23ffd43b'%3E%EB%B2%95%3C/text%3E%3C/svg%3E">
+<title>법조문 낭독</title>
+<style>
+  :root {
+    --bg: #111113;
+    --surface: #1b1b20;
+    --surface-2: #24242b;
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #ececf1;
+    --text-muted: #9898a6;
+    --text-dim: rgba(236, 236, 241, 0.34);
+    --yellow: #ffe066;
+    --yellow-strong: #ffd43b;
+    --yellow-unfilled: rgba(255, 224, 102, 0.40);
+    --yellow-bg: rgba(255, 212, 59, 0.11);
+    --danger-bg: #36171b;
+    --danger-text: #ff9e9e;
+    --danger-border: rgba(255, 107, 107, 0.45);
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+    --font: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .app-error {
+    margin: 12px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+    font-size: 15px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .retry-btn {
+    min-height: 48px;
+    min-width: 84px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Home Screen */
+  #home-view {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: calc(16px + var(--safe-t));
+    padding-right: calc(16px + var(--safe-r));
+    padding-bottom: calc(28px + var(--safe-b));
+    padding-left: calc(16px + var(--safe-l));
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .home-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .home-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .home-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .resume-btn {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 212, 59, 0.20), rgba(255, 212, 59, 0.08));
+    border: 1px solid rgba(255, 212, 59, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .resume-btn:active {
+    background: rgba(255, 212, 59, 0.26);
+  }
+
+  .resume-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--yellow-strong);
+    color: #111;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .resume-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .resume-meta {
+    font-size: 13px;
+    color: var(--yellow);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .group-section {
+    margin-bottom: 20px;
+  }
+
+  .group-heading {
+    margin: 0 0 8px 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 0.02em;
+  }
+
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item-btn {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .item-btn:active {
+    background: var(--surface-2);
+  }
+
+  .item-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .item-minutes {
+    font-size: 14px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .loading-msg {
+    padding: 24px 8px;
+    color: var(--text-muted);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  /* Player Screen */
+  #player-view {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .top-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: calc(48px + var(--safe-t));
+    padding-top: var(--safe-t);
+    padding-right: max(12px, var(--safe-r));
+    padding-left: max(8px, var(--safe-l));
+    background: rgba(20, 20, 25, 0.94);
+    border-bottom: 1px solid var(--border);
+    z-index: 5;
+  }
+
+  .back-btn {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 10px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .back-btn:active {
+    background: var(--surface-2);
+  }
+
+  .top-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .article-pill {
+    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 212, 59, 0.16);
+    border: 1px solid rgba(255, 212, 59, 0.4);
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .player-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .time-readout {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .player-error-wrap {
+    flex: 0 0 auto;
+    padding: 0 max(12px, var(--safe-r)) 0 max(12px, var(--safe-l));
+  }
+
+  .teleprompter-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .teleprompter-wrap::before,
+  .teleprompter-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 36px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .teleprompter-wrap::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--bg), rgba(17, 17, 19, 0));
+  }
+
+  .teleprompter-wrap::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg), rgba(17, 17, 19, 0));
+  }
+
+  #teleprompter {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+    scrollbar-width: none;
+  }
+
+  #teleprompter::-webkit-scrollbar {
+    display: none;
+  }
+
+  #lines-list {
+    padding-top: var(--vp-pad, 130px);
+    padding-bottom: var(--vp-pad, 130px);
+    padding-left: max(16px, var(--safe-l));
+    padding-right: max(16px, var(--safe-r));
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .para {
+    min-height: 48px;
+    padding: 9px 14px;
+    margin: 3px 0;
+    border-radius: 10px;
+    font-size: clamp(16px, 2.2vw, 19px);
+    line-height: 1.44;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    color: var(--text);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .blk.sub { margin-left: 1em; }
+  .para.lv1 { margin-left: 1.2em; }
+  .para.lv2 { margin-left: 2.4em; }
+  .para.lv3 { margin-left: 3.6em; }
+
+  .para.has-current {
+    font-size: clamp(20px, 2.8vw, 24px);
+    font-weight: 600;
+    line-height: 1.45;
+    padding: 11px 14px;
+    background: var(--yellow-bg);
+    box-shadow: inset 3px 0 0 var(--yellow-strong);
+  }
+
+  .line-item {
+    display: inline;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .line-text {
+    display: inline;
+  }
+
+  .line-item.read {
+    color: var(--text-dim);
+  }
+
+  .line-item.upcoming {
+    color: var(--text);
+  }
+
+  .line-item.current {
+    color: var(--yellow-unfilled);
+  }
+
+  /* 읽는 문단 전체: 읽은 부분은 진한 노랑, 아직 안 읽은 부분은 연한 노랑 */
+  .para.has-current .line-item.read {
+    color: var(--yellow);
+  }
+
+  .para.has-current .line-item.upcoming {
+    color: var(--yellow-unfilled);
+  }
+
+  .line-item.is-hidden:not(.is-revealed) .line-text {
+    filter: blur(10px);
+    opacity: 0.24;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  .kw {
+    white-space: nowrap;
+  }
+
+  .kc {
+    color: var(--yellow-unfilled);
+  }
+
+  .kc.filled {
+    color: var(--yellow);
+  }
+
+  .kc.partial {
+    background: linear-gradient(90deg, var(--yellow) var(--cf, 0%), var(--yellow-unfilled) var(--cf, 0%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--yellow);
+  }
+
+  /* Bottom Control Bar */
+  .controls-bar {
+    flex: 0 0 auto;
+    background: rgba(20, 20, 25, 0.96);
+    border-top: 1px solid var(--border);
+    padding-top: 4px;
+    padding-bottom: max(4px, var(--safe-b));
+    padding-left: max(8px, var(--safe-l));
+    padding-right: max(8px, var(--safe-r));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    z-index: 5;
+  }
+
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 4px 10px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .ctrl-btn:active {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .ctrl-btn.primary {
+    min-width: 58px;
+    background: var(--yellow-strong);
+    color: #111;
+  }
+
+  .ctrl-btn.primary:active {
+    background: var(--yellow);
+  }
+
+  .ctrl-btn.active {
+    background: rgba(255, 212, 59, 0.20);
+    color: var(--yellow);
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 59, 0.55);
+  }
+
+  .ctrl-icon {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  .ctrl-btn.speed-btn .ctrl-icon {
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 539px) {
+    .controls-bar {
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 6px;
+      padding-bottom: max(6px, var(--safe-b));
+    }
+    .ctrl-group {
+      width: 100%;
+    }
+    .ctrl-btn {
+      flex: 1;
+      max-width: 120px;
+    }
+    .para {
+      font-size: 17px;
+      padding: 12px 14px;
+    }
+    .para.has-current {
+      font-size: 21px;
+      padding: 14px;
+    }
+  }
+
+  /* Bottom Sheets (Articles & Speed) */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .sheet-panel {
+    width: 100%;
+    max-width: 720px;
+    max-height: 76vh;
+    max-height: 76dvh;
+    background: #1b1b21;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: max(10px, var(--safe-b));
+    padding-left: var(--safe-l);
+    padding-right: var(--safe-r);
+  }
+
+  .sheet-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 8px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .sheet-close {
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 20px;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sheet-close:active {
+    background: var(--surface-2);
+  }
+
+  .sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 12px;
+  }
+
+  .article-row {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .article-row:active {
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  .article-row.current {
+    background: var(--yellow-bg);
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 59, 0.45);
+  }
+
+  .article-row-badge {
+    flex-shrink: 0;
+    min-width: 66px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+
+  .article-row-snippet {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .speed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 6px 0;
+  }
+
+  @media (min-width: 540px) {
+    .speed-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+
+  .speed-opt {
+    min-height: 50px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .speed-opt:active {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .speed-opt.active {
+    background: var(--yellow-strong);
+    color: #111;
+  }
+</style>
+</head>
+<body>
+
+<main id="home-view">
+  <header class="home-header">
+    <h1 class="home-title">법조문 낭독</h1>
+    <span class="home-sub">목록에서 선택해 듣기</span>
+  </header>
+
+  <button id="resume-btn" class="resume-btn" type="button" hidden>
+    <div>
+      <div class="resume-badge">이어 듣기</div>
+      <div id="resume-title" class="resume-title"></div>
+    </div>
+    <div id="resume-meta" class="resume-meta"></div>
+  </button>
+
+  <div id="home-error" class="app-error" hidden>
+    <span id="home-error-msg"></span>
+    <button id="home-retry-btn" class="retry-btn" type="button">다시 시도</button>
+  </div>
+
+  <div id="home-groups">
+    <div class="loading-msg">목록을 불러오는 중...</div>
+  </div>
+</main>
+
+<section id="player-view" hidden>
+  <header class="top-bar">
+    <button id="back-btn" class="back-btn" type="button" aria-label="목록으로">‹ 목록</button>
+    <div class="top-meta">
+      <span id="article-badge" class="article-pill" hidden></span>
+      <span id="player-title" class="player-title"></span>
+    </div>
+    <span id="time-readout" class="time-readout">0:00 / 0:00</span>
+    <button id="keys-btn" class="back-btn" type="button" aria-label="단축키 안내" title="단축키 (?)">⌨ 단축키</button>
+  </header>
+
+  <div class="player-error-wrap">
+    <div id="player-error" class="app-error" hidden>
+      <span id="player-error-msg"></span>
+      <button id="player-retry-btn" class="retry-btn" type="button">다시 시도</button>
+    </div>
+  </div>
+
+  <div class="teleprompter-wrap">
+    <div id="teleprompter">
+      <div id="lines-list"></div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <div class="ctrl-group">
+      <button id="prev-line-btn" class="ctrl-btn" type="button" aria-label="이전 줄">
+        <span class="ctrl-icon">⏮</span>
+        <span>이전 줄</span>
+      </button>
+      <button id="play-pause-btn" class="ctrl-btn primary" type="button" aria-label="재생">
+        <span id="play-pause-icon" class="ctrl-icon">▶</span>
+        <span id="play-pause-label">재생</span>
+      </button>
+      <button id="next-line-btn" class="ctrl-btn" type="button" aria-label="다음 줄">
+        <span class="ctrl-icon">⏭</span>
+        <span>다음 줄</span>
+      </button>
+    </div>
+    <div class="ctrl-group">
+      <button id="speed-btn" class="ctrl-btn speed-btn" type="button" aria-label="재생 속도">
+        <span id="speed-label" class="ctrl-icon">1.0x</span>
+        <span>배속</span>
+      </button>
+      <button id="articles-btn" class="ctrl-btn" type="button" aria-label="조문 목록">
+        <span class="ctrl-icon">☰</span>
+        <span>조문</span>
+      </button>
+      <button id="repeat-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="현재 조문 반복">
+        <span class="ctrl-icon">↻</span>
+        <span>조문반복</span>
+      </button>
+      <button id="hide-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="암기 가리기">
+        <span class="ctrl-icon">◐</span>
+        <span>가리기</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="article-sheet" class="sheet-backdrop" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="조문 목록">
+    <div class="sheet-header">
+      <span class="sheet-title">조문 목록</span>
+      <button id="article-sheet-close" class="sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div id="article-sheet-body" class="sheet-body"></div>
+  </div>
+</div>
+
+<div id="speed-sheet" class="sheet-backdrop" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="재생 속도 선택">
+    <div class="sheet-header">
+      <span class="sheet-title">재생 속도</span>
+      <button id="speed-sheet-close" class="sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="speed-grid" class="speed-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="keys-sheet" class="sheet-backdrop" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="단축키 안내">
+    <div class="sheet-header">
+      <span class="sheet-title">단축키</span>
+      <button id="keys-sheet-close" class="sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <table class="keys-table">
+        <tr><td><kbd>Space</kbd> 또는 <kbd>K</kbd></td><td>재생 / 일시정지</td></tr>
+        <tr><td><kbd>←</kbd> 또는 <kbd>↑</kbd></td><td>이전 줄</td></tr>
+        <tr><td><kbd>→</kbd> 또는 <kbd>↓</kbd></td><td>다음 줄</td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd></td><td>5초 뒤로 / 앞으로</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd><br><kbd>Ctrl</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>이전 파일 / 다음 파일</td></tr>
+        <tr><td><kbd>[</kbd> 또는 <kbd>−</kbd></td><td>속도 0.1 느리게</td></tr>
+        <tr><td><kbd>]</kbd> 또는 <kbd>+</kbd></td><td>속도 0.1 빠르게</td></tr>
+        <tr><td><kbd>L</kbd></td><td>조문 목록</td></tr>
+        <tr><td><kbd>R</kbd></td><td>현재 조문 반복</td></tr>
+        <tr><td><kbd>H</kbd></td><td>글자 가리기</td></tr>
+        <tr><td><kbd>?</kbd></td><td>이 안내 열기 / 닫기</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>창 닫기, 없으면 목록으로</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  .keys-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .keys-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .keys-table td:first-child { white-space: nowrap; color: var(--text-muted); width: 45%; }
+  .keys-table kbd { display: inline-block; min-width: 1.6em; padding: 2px 6px; border: 1px solid var(--border);
+    border-radius: 6px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; text-align: center; }
+  #keys-btn { margin-left: 8px; }
+</style>
+
+<audio id="audio" playsinline preload="metadata"></audio>
+
+<script>
+(function () {
+  'use strict';
+
+  var POS_KEY = 'law_reader_pos_v1';
+  var RATE_KEY = 'law_reader_rate_v1';
+  var SPEEDS = [0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0];
+
+  var homeView = document.getElementById('home-view');
+  var homeGroups = document.getElementById('home-groups');
+  var homeError = document.getElementById('home-error');
+  var homeErrorMsg = document.getElementById('home-error-msg');
+  var homeRetryBtn = document.getElementById('home-retry-btn');
+  var resumeBtn = document.getElementById('resume-btn');
+  var resumeTitle = document.getElementById('resume-title');
+  var resumeMeta = document.getElementById('resume-meta');
+
+  var playerView = document.getElementById('player-view');
+  var backBtn = document.getElementById('back-btn');
+  var articleBadge = document.getElementById('article-badge');
+  var playerTitle = document.getElementById('player-title');
+  var timeReadout = document.getElementById('time-readout');
+  var playerError = document.getElementById('player-error');
+  var playerErrorMsg = document.getElementById('player-error-msg');
+  var playerRetryBtn = document.getElementById('player-retry-btn');
+  var teleprompter = document.getElementById('teleprompter');
+  var linesList = document.getElementById('lines-list');
+
+  var prevLineBtn = document.getElementById('prev-line-btn');
+  var playPauseBtn = document.getElementById('play-pause-btn');
+  var playPauseIcon = document.getElementById('play-pause-icon');
+  var playPauseLabel = document.getElementById('play-pause-label');
+  var nextLineBtn = document.getElementById('next-line-btn');
+  var speedBtn = document.getElementById('speed-btn');
+  var speedLabel = document.getElementById('speed-label');
+  var articlesBtn = document.getElementById('articles-btn');
+  var repeatBtn = document.getElementById('repeat-btn');
+  var hideBtn = document.getElementById('hide-btn');
+
+  var articleSheet = document.getElementById('article-sheet');
+  var articleSheetClose = document.getElementById('article-sheet-close');
+  var articleSheetBody = document.getElementById('article-sheet-body');
+  var speedSheet = document.getElementById('speed-sheet');
+  var speedSheetClose = document.getElementById('speed-sheet-close');
+  var speedGrid = document.getElementById('speed-grid');
+
+  var audio = document.getElementById('audio');
+
+  var manifestGroups = [];
+  var flatItems = [];
+  var currentFlatIndex = -1;
+  var currentLines = [];
+  var lineEls = [];
+  var articles = [];
+  var articleMap = Object.create(null);
+
+  var currentLineIdx = -1;
+  var activeCharSpans = [];
+  var repeatArticle = false;
+  var repeatTarget = null;
+  var hideTextMode = false;
+  var revealedLineIdx = -1;
+
+  var currentRate = loadSavedRate();
+  var loadToken = 0;
+  var pendingSeek = null;
+  var playRafId = 0;
+  var scrollRafId = 0;
+  var lastSaveMs = 0;
+  var lastPosStateMs = 0;
+
+  function storageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function storageSet(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (_) {}
+  }
+
+  function loadSavedRate() {
+    var raw = storageGet(RATE_KEY);
+    var num = raw ? parseFloat(raw) : 1.0;
+    if (!Number.isFinite(num) || num < 0.7 || num > 2.0) return 1.0;
+    return Math.round(num * 10) / 10;
+  }
+
+  function loadSavedPos() {
+    var raw = storageGet(POS_KEY);
+    if (!raw) return null;
+    try {
+      var obj = JSON.parse(raw);
+      if (obj && typeof obj.json === 'string') return obj;
+    } catch (_) {}
+    return null;
+  }
+
+  function savePosition(force) {
+    if (currentFlatIndex < 0 || !flatItems[currentFlatIndex]) return;
+    var now = Date.now();
+    if (!force && now - lastSaveMs < 3000) return;
+    lastSaveMs = now;
+    var entry = flatItems[currentFlatIndex];
+    var t = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    var idx = currentLineIdx >= 0 ? currentLineIdx : 0;
+    var art = (currentLines[idx] && currentLines[idx].article) || '';
+    storageSet(POS_KEY, JSON.stringify({
+      json: entry.item.json,
+      title: entry.item.title,
+      group: entry.groupName,
+      lineIndex: idx,
+      time: Math.round(t * 100) / 100,
+      article: art
+    }));
+  }
+
+  function toRelativeUrl(path) {
+    return encodeURI(String(path || '').replace(/^\/+/, ''));
+  }
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    var total = Math.floor(sec);
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function formatMinutes(min) {
+    if (!Number.isFinite(min)) return '';
+    return (Math.round(min * 10) / 10) + '분';
+  }
+
+  function applyPreservesPitch(el) {
+    try {
+      if ('preservesPitch' in el) el.preservesPitch = true;
+      if ('webkitPreservesPitch' in el) el.webkitPreservesPitch = true;
+    } catch (_) {}
+  }
+
+  function applyRate(rate) {
+    currentRate = Math.round(rate * 10) / 10;
+    audio.playbackRate = currentRate;
+    applyPreservesPitch(audio);
+    speedLabel.textContent = currentRate.toFixed(1) + 'x';
+    storageSet(RATE_KEY, String(currentRate));
+    renderSpeedGrid();
+    updateMediaPositionState(true);
+  }
+
+  function updatePlayButton() {
+    var playing = !audio.paused && !audio.ended;
+    playPauseIcon.textContent = playing ? '⏸' : '▶';
+    playPauseLabel.textContent = playing ? '일시정지' : '재생';
+    playPauseBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+      } catch (_) {}
+    }
+  }
+
+  function updateTimeReadout() {
+    var cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    var dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+    timeReadout.textContent = formatTime(cur) + ' / ' + formatTime(dur);
+  }
+
+  function updateViewportPadding() {
+    if (playerView.hidden) return;
+    var h = teleprompter.clientHeight;
+    if (h > 0) {
+      linesList.style.setProperty('--vp-pad', Math.floor(h * 0.44) + 'px');
+    }
+  }
+
+  function findLineIndexByTime(t) {
+    var n = currentLines.length;
+    if (n === 0) return -1;
+    if (t < currentLines[0].start) return 0;
+    var lo = 0;
+    var hi = n - 1;
+    var ans = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (currentLines[mid].start <= t) {
+        ans = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return ans;
+  }
+
+  function mountKaraokeSpans(el, text) {
+    el.textContent = '';
+    var spans = [];
+    var frag = document.createDocumentFragment();
+    var tokens = text.match(/\S+|\s+/g) || [text];
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i];
+      var chars = Array.from(tok);
+      if (/^\s+$/.test(tok)) {
+        for (var j = 0; j < chars.length; j++) {
+          var sp = document.createElement('span');
+          sp.className = 'kc';
+          sp.textContent = chars[j];
+          sp._st = 0;
+          frag.appendChild(sp);
+          spans.push(sp);
+        }
+      } else {
+        var wrap = document.createElement('span');
+        if (chars.length <= 24) wrap.className = 'kw';
+        for (var k = 0; k < chars.length; k++) {
+          var csp = document.createElement('span');
+          csp.className = 'kc';
+          csp.textContent = chars[k];
+          csp._st = 0;
+          wrap.appendChild(csp);
+          spans.push(csp);
+        }
+        frag.appendChild(wrap);
+      }
+    }
+    el.appendChild(frag);
+    return spans;
+  }
+
+  function renderKaraokeProgress(t) {
+    if (currentLineIdx < 0 || !activeCharSpans.length) return;
+    var line = currentLines[currentLineIdx];
+    var dur = line.end - line.start;
+    var p = dur > 0 ? (t - line.start) / dur : 1;
+    if (p < 0) p = 0;
+    if (p > 1) p = 1;
+
+    var total = activeCharSpans.length;
+    var exact = p * total;
+    var full = Math.floor(exact);
+    focusSpan = activeCharSpans[Math.min(full, total - 1)];
+    var partialPct = ((exact - full) * 100).toFixed(1) + '%';
+
+    for (var i = 0; i < total; i++) {
+      var sp = activeCharSpans[i];
+      if (i < full) {
+        if (sp._st !== 2) {
+          sp.className = 'kc filled';
+          sp.style.removeProperty('--cf');
+          sp._st = 2;
+        }
+      } else if (i === full && p < 1) {
+        if (sp._st !== 1) {
+          sp.className = 'kc partial';
+          sp._st = 1;
+        }
+        sp.style.setProperty('--cf', partialPct);
+      } else {
+        if (sp._st !== 0) {
+          sp.className = 'kc';
+          sp.style.removeProperty('--cf');
+          sp._st = 0;
+        }
+      }
+    }
+  }
+
+  function applyHiddenClasses() {
+    for (var i = 0; i < lineFrags.length; i++) {
+      var hidden = hideTextMode && i >= currentLineIdx;
+      for (var q = 0; q < lineFrags[i].length; q++) {
+        var el = lineFrags[i][q].item;
+        el.classList.toggle('is-hidden', hidden);
+        el.classList.toggle('is-revealed', hidden && i === currentLineIdx && i === revealedLineIdx);
+      }
+    }
+  }
+
+  function scrollToLine(idx, animate) {
+    if (scrollRafId) {
+      cancelAnimationFrame(scrollRafId);
+      scrollRafId = 0;
+    }
+    var el = lineEls[idx];
+    if (!el) return;
+    // 재생 중에는 followScroll()이 읽는 위치를 따라 연속으로 스크롤한다
+    if (animate && !audio.paused) return;
+    var vpRect = teleprompter.getBoundingClientRect();
+    var elRect = el.getClientRects()[0] || el.getBoundingClientRect(); // 그 줄의 첫 행을 가운데로
+    var elTopInScroll = (elRect.top - vpRect.top) + teleprompter.scrollTop;
+    var maxScroll = Math.max(0, teleprompter.scrollHeight - teleprompter.clientHeight);
+    var target = Math.max(0, Math.min(maxScroll, elTopInScroll + elRect.height / 2 - teleprompter.clientHeight / 2));
+
+    if (!animate) {
+      teleprompter.scrollTop = target;
+      return;
+    }
+
+    var startTop = teleprompter.scrollTop;
+    var delta = target - startTop;
+    if (Math.abs(delta) < 1) {
+      teleprompter.scrollTop = target;
+      return;
+    }
+
+    var duration = 300;
+    var startTime = performance.now();
+    function step(now) {
+      var progress = Math.min(1, (now - startTime) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      teleprompter.scrollTop = startTop + delta * eased;
+      if (progress < 1) {
+        scrollRafId = requestAnimationFrame(step);
+      } else {
+        scrollRafId = 0;
+      }
+    }
+    scrollRafId = requestAnimationFrame(step);
+  }
+
+  function setCurrentLine(newIdx, animateScroll) {
+    if (newIdx === currentLineIdx) return;
+    var oldIdx = currentLineIdx;
+    if (oldIdx >= 0 && lineFrags[oldIdx]) {
+      lineFrags[oldIdx].forEach(function (f) { f.el.textContent = f.text; });
+    }
+    activeCharSpans = [];
+    revealedLineIdx = -1;
+    currentLineIdx = newIdx;
+
+    for (var i = 0; i < lineFrags.length; i++) {
+      for (var q = 0; q < lineFrags[i].length; q++) {
+        var el = lineFrags[i][q].item;
+        el.classList.toggle('read', i < currentLineIdx);
+        el.classList.toggle('current', i === currentLineIdx);
+        el.classList.toggle('upcoming', i > currentLineIdx);
+      }
+    }
+    var oldPara = linesList.querySelector('.para.has-current');
+    if (oldPara) oldPara.classList.remove('has-current');
+    if (lineEls[currentLineIdx]) lineEls[currentLineIdx].closest('.para').classList.add('has-current');
+
+    if (currentLineIdx >= 0 && lineEls[currentLineIdx]) {
+      (lineFrags[currentLineIdx] || []).forEach(function (f) {
+        activeCharSpans = activeCharSpans.concat(mountKaraokeSpans(f.el, f.text));
+      });
+      var art = currentLines[currentLineIdx].article || '';
+      if (art) {
+        articleBadge.textContent = art;
+        articleBadge.hidden = false;
+      } else {
+        articleBadge.hidden = true;
+      }
+    }
+
+    applyHiddenClasses();
+    if (currentLineIdx >= 0) {
+      scrollToLine(currentLineIdx, animateScroll);
+    }
+    savePosition(true);
+  }
+
+  function handleRepeatCheck(t) {
+    if (!repeatArticle || !repeatTarget) return false;
+    if (repeatTarget.end > repeatTarget.start && t >= repeatTarget.end) {
+      audio.currentTime = repeatTarget.start;
+      var newIdx = findLineIndexByTime(repeatTarget.start);
+      setCurrentLine(newIdx, true);
+      renderKaraokeProgress(repeatTarget.start);
+      updateTimeReadout();
+      updateMediaPositionState(true);
+      return true;
+    }
+    return false;
+  }
+
+  function syncToAudioTime(animateScroll) {
+    if (!currentLines.length) return;
+    var t = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    if (handleRepeatCheck(t)) return;
+    var idx = findLineIndexByTime(t);
+    setCurrentLine(idx, animateScroll);
+    renderKaraokeProgress(t);
+    updateTimeReadout();
+  }
+
+  // 읽고 있는 글자(차오르는 글자)가 있는 행을 화면 세로 가운데로 부드럽게 따라간다
+  var focusSpan = null, followLast = 0, userScrollUntil = 0;
+  ['touchstart', 'wheel'].forEach(function (ev) {
+    teleprompter.addEventListener(ev, function () { userScrollUntil = performance.now() + 3000; }, { passive: true });
+  });
+  function followScroll() {
+    var now = performance.now();
+    var dt = followLast ? Math.min(0.1, (now - followLast) / 1000) : 0.016;
+    followLast = now;
+    if (now < userScrollUntil) return;
+    var el = focusSpan && focusSpan.isConnected ? focusSpan : lineEls[currentLineIdx];
+    if (!el) return;
+    if (scrollRafId) { cancelAnimationFrame(scrollRafId); scrollRafId = 0; }
+    var vpRect = teleprompter.getBoundingClientRect();
+    var r = el.getBoundingClientRect();
+    var maxScroll = Math.max(0, teleprompter.scrollHeight - teleprompter.clientHeight);
+    var target = (r.top + r.height / 2 - vpRect.top) + teleprompter.scrollTop - teleprompter.clientHeight / 2;
+    target = Math.max(0, Math.min(maxScroll, target));
+    var diff = target - teleprompter.scrollTop;
+    if (Math.abs(diff) < 0.5) return;
+    teleprompter.scrollTop += diff * (1 - Math.exp(-dt / 0.25));
+  }
+
+  function startPlayLoop() {
+    if (playRafId) return;
+    followLast = 0;
+    function tick() {
+      playRafId = 0;
+      if (playerView.hidden || audio.paused || audio.ended) return;
+      syncToAudioTime(true);
+      followScroll();
+      savePosition(false);
+      updateMediaPositionState(false);
+      playRafId = requestAnimationFrame(tick);
+    }
+    playRafId = requestAnimationFrame(tick);
+  }
+
+  function stopPlayLoop() {
+    if (playRafId) {
+      cancelAnimationFrame(playRafId);
+      playRafId = 0;
+    }
+  }
+
+  function seekToTime(targetTime, updateRepeatTarget) {
+    if (!currentLines.length) return;
+    var clamped = Math.max(0, targetTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      clamped = Math.min(clamped, audio.duration);
+    }
+    try {
+      audio.currentTime = clamped;
+    } catch (_) {
+      pendingSeek = clamped;
+    }
+    var idx = findLineIndexByTime(clamped);
+    if (updateRepeatTarget && repeatArticle && idx >= 0 && currentLines[idx]) {
+      var art = currentLines[idx].article;
+      if (art && articleMap[art]) repeatTarget = articleMap[art];
+    }
+    setCurrentLine(idx, true);
+    renderKaraokeProgress(clamped);
+    updateTimeReadout();
+    updateMediaPositionState(true);
+  }
+
+  function seekBy(deltaSec) {
+    var cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    seekToTime(cur + deltaSec, true);
+  }
+
+  function buildArticles(lines) {
+    articles = [];
+    articleMap = Object.create(null);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var art = line.article || '';
+      if (!art) continue;
+      if (!articleMap[art]) {
+        var info = {
+          article: art,
+          firstIdx: i,
+          lastIdx: i,
+          start: line.start,
+          end: line.end,
+          snippet: line.text
+        };
+        articleMap[art] = info;
+        articles.push(info);
+      } else {
+        articleMap[art].lastIdx = i;
+        if (line.end > articleMap[art].end) {
+          articleMap[art].end = line.end;
+        }
+      }
+    }
+  }
+
+  var lineFrags = [], measurePara = null, measureSpan = null;
+  function renderLines(lines) {
+    linesList.textContent = '';
+    lineEls = [];
+    lineFrags = [];
+    currentLineIdx = -1;
+    activeCharSpans = [];
+    // 번호 폭 재기용 (보이지 않는 문단)
+    measurePara = document.createElement('div');
+    measurePara.className = 'para';
+    measurePara.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;';
+    measureSpan = document.createElement('span');
+    measureSpan.style.whiteSpace = 'pre';
+    measurePara.appendChild(measureSpan);
+    linesList.appendChild(measurePara);
+    var blk = null;
+
+    var frag = document.createDocumentFragment();
+    // 한 항·호·목이 여러 줄(시각 단위)로 나뉜 경우 한 문단(.para) 안에 이어 붙인다.
+    // 번호 표시가 없는 줄은 바로 앞이 조문 제목(또는 머리말)일 때만 새 문단, 아니면 앞 문단의 이어지는 부분.
+    var para = null, prevHead = true, subNo = 1;
+    for (var i = 0; i < lines.length; i++) {
+      // 화면 표시용: 조·항·호·목 번호 바로 뒤 마침표만 뺀다 (원문은 orig에 보관)
+      if (lines[i].orig === undefined) lines[i].orig = lines[i].text;
+      var t = lines[i].orig, level = -1;
+      // 항: 제1항. → ①, 호: 제1호. → 1., 목: 가목. → 가., 조: 제1조. 목적. → 제1조 목적
+      lines[i].text = t
+        .replace(/^제(\d+)항\.(\s|$)/, function (m, n, s) { n = +n; return (n >= 1 && n <= 20 ? String.fromCharCode(0x245F + n) : '제' + n + '항') + s; })
+        .replace(/^제(\d+)호(의\d+)?\.(\s|$)/, function (m, n, ui, s) { return n + (ui || '') + '.' + s; })
+        .replace(/^([가-힣])목(의\d+)?\.(\s|$)/, function (m, c, ui, s) { return c + (ui || '') + '.' + s; })
+        .replace(/^(제\d+조(?:의\d+)?)\.(\s|$)/, '$1$2');
+      // 조문 제목 줄("제1조. 목적.")은 제목 끝 마침표도 뺀다
+      if (/^제\d+조(의\d+)?\.(\s|$)/.test(t)) lines[i].text = lines[i].text.replace(/\.\s*$/, '');
+      var isHead = /^제\d+조(의\d+)?\.(\s|$)/.test(t);
+      if (i === 0 || isHead) level = 0;
+      else if (/^제\d+항\./.test(t)) level = 1;
+      else if (/^제\d+호(의\d+)?\./.test(t)) level = 2;
+      else if (/^[가-힣]목(의\d+)?\./.test(t)) level = 3;
+      else if (prevHead) level = 1;
+      if (level >= 0 || !para) {
+        para = document.createElement('div');
+        para.className = 'para lv' + Math.max(level, 0);
+        frag.appendChild(para);
+        blk = newBlock(para, lines[i].text, false);
+        subNo = 1;
+      }
+      prevHead = (i === 0) || isHead;
+      // 문장 안의 "1) 2) 3)" 항목은 1, 2, 3 순서로 이어질 때만 새 블록으로 나눈다
+      var txt = lines[i].text, cuts = [0], re = /(^|\s)(\d+)\)(?=\s)/g, mm;
+      while ((mm = re.exec(txt))) {
+        if (+mm[2] !== subNo) continue;
+        subNo++;
+        cuts.push(mm.index + mm[1].length);
+      }
+      cuts.push(txt.length);
+      lineFrags[i] = [];
+      for (var c = 0; c + 1 < cuts.length; c++) {
+        var seg = txt.slice(cuts[c], cuts[c + 1]).trim();
+        if (c > 0) blk = newBlock(para, seg, true);
+        if (!seg) continue;
+        if (blk.childNodes.length) blk.appendChild(document.createTextNode(' '));
+        var item = document.createElement('span');
+        item.className = 'line-item upcoming';
+        item.dataset.idx = String(i);
+        var span = document.createElement('span');
+        span.className = 'line-text';
+        span.textContent = seg;
+        item.appendChild(span);
+        blk.appendChild(item);
+        lineFrags[i].push({ item: item, el: span, text: seg });
+      }
+      lineEls.push(lineFrags[i].length ? lineFrags[i][0].item : blk);
+    }
+    linesList.appendChild(frag);
+    measurePara.remove();
+    updateViewportPadding();
+  }
+
+  // 번호("①", "1.", "가.", "1)") 뒤 글자에 둘째 행부터 맞추는 내어쓰기 블록
+  var labelWidthCache = {};
+  function newBlock(para, text, isSub) {
+    var b = document.createElement('div');
+    b.className = isSub ? 'blk sub' : 'blk';
+    // 번호만 따로 한 줄(시각 단위)로 나뉜 경우("나.")도 있으므로 뒤가 비어 있어도 번호로 본다
+    var m = text.match(/^([①-⑳]|\d+(?:의\d+)?\.|[가-힣](?:의\d+)?\.|\d+\))(?:\s|$)/);
+    if (m) {
+      var key = m[1] + ' ';
+      var w = labelWidthCache[key];
+      if (w === undefined) {
+        measureSpan.textContent = key;
+        w = labelWidthCache[key] =measureSpan.getBoundingClientRect().width / (parseFloat(getComputedStyle(measureSpan).fontSize) || 16);
+      }
+      b.style.paddingLeft = w.toFixed(3) + 'em';
+      b.style.textIndent = '-' + w.toFixed(3) + 'em';
+    }
+    para.appendChild(b);
+    return b;
+  }
+
+  function setPlayerError(msg) {
+    if (msg) {
+      playerErrorMsg.textContent = msg;
+      playerError.hidden = false;
+    } else {
+      playerError.hidden = true;
+      playerErrorMsg.textContent = '';
+    }
+  }
+
+  function updateMediaSessionMetadata(entry) {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata !== 'function') return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: entry.item.title,
+        artist: entry.groupName,
+        album: '법조문 낭독'
+      });
+    } catch (_) {}
+  }
+
+  function updateMediaPositionState(force) {
+    if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+    var now = Date.now();
+    if (!force && now - lastPosStateMs < 1000) return;
+    var dur = audio.duration;
+    var pos = audio.currentTime;
+    var rate = audio.playbackRate || 1;
+    if (Number.isFinite(dur) && dur > 0 && Number.isFinite(pos) && pos >= 0 && rate > 0) {
+      lastPosStateMs = now;
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: dur,
+          playbackRate: rate,
+          position: Math.min(pos, dur)
+        });
+      } catch (_) {}
+    }
+  }
+
+  function setupMediaSessionHandlers() {
+    if (!('mediaSession' in navigator)) return;
+    var handlers = {
+      play: function () {
+        audio.play().catch(function () {});
+      },
+      pause: function () {
+        audio.pause();
+      },
+      previoustrack: function () {
+        if (currentLines.length > 0 && currentLineIdx > 0) {
+          seekToTime(currentLines[currentLineIdx - 1].start, true);
+        } else if (currentFlatIndex > 0) {
+          openItem(currentFlatIndex - 1, null, true);
+        } else if (currentLines.length > 0) {
+          seekToTime(currentLines[0].start, true);
+        }
+      },
+      nexttrack: function () {
+        if (currentFlatIndex + 1 < flatItems.length) {
+          openItem(currentFlatIndex + 1, null, true);
+        }
+      },
+      seekbackward: function (details) {
+        var off = (details && typeof details.seekOffset === 'number' && details.seekOffset > 0) ? details.seekOffset : 5;
+        seekBy(-off);
+      },
+      seekforward: function (details) {
+        var off = (details && typeof details.seekOffset === 'number' && details.seekOffset > 0) ? details.seekOffset : 5;
+        seekBy(off);
+      }
+    };
+    var keys = Object.keys(handlers);
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        navigator.mediaSession.setActionHandler(keys[i], handlers[keys[i]]);
+      } catch (_) {}
+    }
+  }
+
+  function openItem(flatIdx, resumeState, autoplay) {
+    if (flatIdx < 0 || flatIdx >= flatItems.length) return;
+    var token = ++loadToken;
+    var entry = flatItems[flatIdx];
+    currentFlatIndex = flatIdx;
+
+    homeView.hidden = true;
+    playerView.hidden = false;
+    closeSheets();
+    setPlayerError('');
+
+    playerTitle.textContent = entry.item.title;
+    articleBadge.hidden = true;
+    articleBadge.textContent = '';
+    linesList.textContent = '';
+    lineEls = [];
+    lineFrags = [];
+    currentLines = [];
+    articles = [];
+    articleMap = Object.create(null);
+    currentLineIdx = -1;
+    activeCharSpans = [];
+    revealedLineIdx = -1;
+    repeatTarget = null;
+    updateViewportPadding();
+
+    pendingSeek = (resumeState && typeof resumeState.time === 'number' && resumeState.time > 0)
+      ? resumeState.time
+      : null;
+
+    stopPlayLoop();
+    audio.src = toRelativeUrl(entry.item.audio);
+    applyRate(currentRate);
+    updateMediaSessionMetadata(entry);
+    updateTimeReadout();
+    updatePlayButton();
+
+    if (autoplay) {
+      var playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          updatePlayButton();
+        });
+      }
+    }
+
+    fetch(toRelativeUrl(entry.item.json))
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (token !== loadToken || playerView.hidden) return;
+        var lines = (data && Array.isArray(data.lines)) ? data.lines : [];
+        if (!lines.length) throw new Error('자막 데이터가 비어 있습니다.');
+
+        currentLines = lines;
+        buildArticles(lines);
+        renderLines(lines);
+
+        var initTime = 0;
+        if (resumeState && typeof resumeState.time === 'number' && resumeState.time >= 0) {
+          initTime = resumeState.time;
+        } else if (resumeState && typeof resumeState.lineIndex === 'number' && lines[resumeState.lineIndex]) {
+          initTime = lines[resumeState.lineIndex].start;
+          pendingSeek = initTime;
+        }
+
+        if (audio.readyState >= 1 && pendingSeek !== null) {
+          var target = pendingSeek;
+          if (Number.isFinite(audio.duration) && audio.duration > 1) {
+            target = Math.min(target, audio.duration - 0.3);
+          }
+          try { audio.currentTime = Math.max(0, target); } catch (_) {}
+          pendingSeek = null;
+        }
+
+        var startIdx = findLineIndexByTime(initTime);
+        if (repeatArticle && startIdx >= 0 && lines[startIdx]) {
+          repeatTarget = articleMap[lines[startIdx].article] || null;
+        }
+        setCurrentLine(startIdx, false);
+        renderKaraokeProgress(initTime);
+        updateTimeReadout();
+      })
+      .catch(function () {
+        if (token !== loadToken || playerView.hidden) return;
+        setPlayerError('데이터 파일을 불러오지 못했습니다.');
+      });
+  }
+
+  function showHome() {
+    savePosition(true);
+    loadToken++;
+    stopPlayLoop();
+    if (scrollRafId) {
+      cancelAnimationFrame(scrollRafId);
+      scrollRafId = 0;
+    }
+    audio.pause();
+    closeSheets();
+    playerView.hidden = true;
+    homeView.hidden = false;
+    updatePlayButton();
+    renderResumeBanner();
+  }
+
+  function renderResumeBanner() {
+    var saved = loadSavedPos();
+    if (!saved || !flatItems.length) {
+      resumeBtn.hidden = true;
+      return;
+    }
+    var matchIdx = -1;
+    for (var i = 0; i < flatItems.length; i++) {
+      if (flatItems[i].item.json === saved.json) {
+        matchIdx = i;
+        break;
+      }
+    }
+    if (matchIdx < 0) {
+      resumeBtn.hidden = true;
+      return;
+    }
+    var entry = flatItems[matchIdx];
+    resumeTitle.textContent = entry.item.title;
+    var parts = [];
+    if (saved.article) parts.push(saved.article);
+    if (typeof saved.time === 'number') parts.push(formatTime(saved.time));
+    resumeMeta.textContent = parts.join(' · ');
+    resumeBtn.dataset.flatIndex = String(matchIdx);
+    resumeBtn.hidden = false;
+  }
+
+  function renderHomeList() {
+    homeGroups.textContent = '';
+    var frag = document.createDocumentFragment();
+    for (var g = 0; g < manifestGroups.length; g++) {
+      var group = manifestGroups[g];
+      var sec = document.createElement('section');
+      sec.className = 'group-section';
+
+      var h2 = document.createElement('h2');
+      h2.className = 'group-heading';
+      h2.textContent = group.name;
+      sec.appendChild(h2);
+
+      var list = document.createElement('div');
+      list.className = 'item-list';
+
+      var items = Array.isArray(group.items) ? group.items : [];
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var flatIdx = findFlatIndex(item.json, group.name, item.title);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-btn';
+        btn.dataset.flatIndex = String(flatIdx);
+
+        var tSpan = document.createElement('span');
+        tSpan.className = 'item-title';
+        tSpan.textContent = item.title;
+
+        var mSpan = document.createElement('span');
+        mSpan.className = 'item-minutes';
+        mSpan.textContent = formatMinutes(item.minutes);
+
+        btn.appendChild(tSpan);
+        btn.appendChild(mSpan);
+        list.appendChild(btn);
+      }
+
+      sec.appendChild(list);
+      frag.appendChild(sec);
+    }
+    homeGroups.appendChild(frag);
+    renderResumeBanner();
+  }
+
+  function findFlatIndex(jsonPath, groupName, title) {
+    for (var i = 0; i < flatItems.length; i++) {
+      var f = flatItems[i];
+      if (f.item.json === jsonPath && f.groupName === groupName && f.item.title === title) return i;
+    }
+    return -1;
+  }
+
+  function loadManifest() {
+    homeError.hidden = true;
+    homeGroups.innerHTML = '<div class="loading-msg">목록을 불러오는 중...</div>';
+    fetch('manifest.json')
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var groups = (data && Array.isArray(data.groups)) ? data.groups : [];
+        if (!groups.length) throw new Error('목록이 비어 있습니다.');
+        manifestGroups = groups;
+        flatItems = [];
+        for (var g = 0; g < groups.length; g++) {
+          var grp = groups[g];
+          var items = Array.isArray(grp.items) ? grp.items : [];
+          for (var i = 0; i < items.length; i++) {
+            flatItems.push({
+              groupName: grp.name || '',
+              item: items[i]
+            });
+          }
+        }
+        renderHomeList();
+      })
+      .catch(function () {
+        homeGroups.textContent = '';
+        homeErrorMsg.textContent = '목록(manifest.json)을 불러오지 못했습니다.';
+        homeError.hidden = false;
+      });
+  }
+
+  function renderArticleSheet() {
+    articleSheetBody.textContent = '';
+    var activeArt = (currentLines[currentLineIdx] && currentLines[currentLineIdx].article) || '';
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < articles.length; i++) {
+      var art = articles[i];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'article-row' + (art.article === activeArt ? ' current' : '');
+      btn.dataset.article = art.article;
+
+      var badge = document.createElement('span');
+      badge.className = 'article-row-badge';
+      badge.textContent = art.article;
+
+      var snippet = document.createElement('span');
+      snippet.className = 'article-row-snippet';
+      snippet.textContent = art.snippet;
+
+      btn.appendChild(badge);
+      btn.appendChild(snippet);
+      frag.appendChild(btn);
+    }
+    if (!articles.length) {
+      var empty = document.createElement('div');
+      empty.className = 'loading-msg';
+      empty.textContent = '표시할 조문이 없습니다.';
+      frag.appendChild(empty);
+    }
+    articleSheetBody.appendChild(frag);
+  }
+
+  function renderSpeedGrid() {
+    if (!speedGrid.childElementCount) {
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < SPEEDS.length; i++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'speed-opt';
+        btn.dataset.rate = String(SPEEDS[i]);
+        btn.textContent = SPEEDS[i].toFixed(1) + 'x';
+        frag.appendChild(btn);
+      }
+      speedGrid.appendChild(frag);
+    }
+    var opts = speedGrid.children;
+    for (var j = 0; j < opts.length; j++) {
+      var r = parseFloat(opts[j].dataset.rate);
+      opts[j].classList.toggle('active', Math.abs(r - currentRate) < 0.01);
+    }
+  }
+
+  var keysSheet = document.getElementById('keys-sheet');
+  function closeSheets() {
+    articleSheet.hidden = true;
+    speedSheet.hidden = true;
+    keysSheet.hidden = true;
+  }
+  document.getElementById('keys-btn').addEventListener('click', function () { keysSheet.hidden = false; });
+  document.getElementById('keys-sheet-close').addEventListener('click', closeSheets);
+  keysSheet.addEventListener('click', function (e) { if (e.target === keysSheet) closeSheets(); });
+
+  // Event Listeners
+  homeRetryBtn.addEventListener('click', loadManifest);
+
+  homeGroups.addEventListener('click', function (e) {
+    var btn = e.target.closest('.item-btn');
+    if (!btn) return;
+    var idx = parseInt(btn.dataset.flatIndex, 10);
+    if (!Number.isNaN(idx)) openItem(idx, null, true);
+  });
+
+  resumeBtn.addEventListener('click', function () {
+    var idx = parseInt(resumeBtn.dataset.flatIndex, 10);
+    var saved = loadSavedPos();
+    if (!Number.isNaN(idx)) openItem(idx, saved, true);
+  });
+
+  backBtn.addEventListener('click', showHome);
+
+  playerRetryBtn.addEventListener('click', function () {
+    if (currentFlatIndex >= 0) {
+      openItem(currentFlatIndex, { time: audio.currentTime || 0 }, !audio.paused);
+    }
+  });
+
+  linesList.addEventListener('click', function (e) {
+    var row = e.target.closest('.line-item');
+    if (!row) return;
+    var idx = parseInt(row.dataset.idx, 10);
+    if (Number.isNaN(idx) || !currentLines[idx]) return;
+
+    if (hideTextMode && idx === currentLineIdx && revealedLineIdx !== idx) {
+      revealedLineIdx = idx;
+      applyHiddenClasses();
+      return;
+    }
+    seekToTime(currentLines[idx].start, true);
+  });
+
+  playPauseBtn.addEventListener('click', function () {
+    if (!audio.src) return;
+    if (audio.paused || audio.ended) {
+      setPlayerError('');
+      audio.play().catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        setPlayerError('오디오를 재생할 수 없습니다.');
+      });
+    } else {
+      audio.pause();
+    }
+  });
+
+  prevLineBtn.addEventListener('click', function () {
+    if (!currentLines.length) return;
+    var targetIdx = currentLineIdx > 0 ? currentLineIdx - 1 : 0;
+    seekToTime(currentLines[targetIdx].start, true);
+  });
+
+  nextLineBtn.addEventListener('click', function () {
+    if (!currentLines.length) return;
+    var targetIdx = currentLineIdx + 1 < currentLines.length ? currentLineIdx + 1 : currentLines.length - 1;
+    seekToTime(currentLines[targetIdx].start, true);
+  });
+
+  speedBtn.addEventListener('click', function () {
+    renderSpeedGrid();
+    speedSheet.hidden = false;
+  });
+
+  speedGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.speed-opt');
+    if (!btn) return;
+    var r = parseFloat(btn.dataset.rate);
+    if (Number.isFinite(r)) applyRate(r);
+    speedSheet.hidden = true;
+  });
+
+  articlesBtn.addEventListener('click', function () {
+    renderArticleSheet();
+    articleSheet.hidden = false;
+  });
+
+  articleSheetBody.addEventListener('click', function (e) {
+    var btn = e.target.closest('.article-row');
+    if (!btn) return;
+    var info = articleMap[btn.dataset.article];
+    if (info) {
+      if (repeatArticle) repeatTarget = info;
+      seekToTime(info.start, true);
+    }
+    articleSheet.hidden = true;
+  });
+
+  articleSheetClose.addEventListener('click', function () { articleSheet.hidden = true; });
+  speedSheetClose.addEventListener('click', function () { speedSheet.hidden = true; });
+
+  articleSheet.addEventListener('click', function (e) {
+    if (e.target === articleSheet) articleSheet.hidden = true;
+  });
+  speedSheet.addEventListener('click', function (e) {
+    if (e.target === speedSheet) speedSheet.hidden = true;
+  });
+
+  repeatBtn.addEventListener('click', function () {
+    repeatArticle = !repeatArticle;
+    repeatBtn.classList.toggle('active', repeatArticle);
+    repeatBtn.setAttribute('aria-pressed', String(repeatArticle));
+    if (repeatArticle && currentLineIdx >= 0 && currentLines[currentLineIdx]) {
+      repeatTarget = articleMap[currentLines[currentLineIdx].article] || null;
+    } else if (!repeatArticle) {
+      repeatTarget = null;
+    }
+  });
+
+  hideBtn.addEventListener('click', function () {
+    hideTextMode = !hideTextMode;
+    revealedLineIdx = -1;
+    hideBtn.classList.toggle('active', hideTextMode);
+    hideBtn.setAttribute('aria-pressed', String(hideTextMode));
+    applyHiddenClasses();
+  });
+
+  // Audio Events
+  audio.addEventListener('loadedmetadata', function () {
+    audio.playbackRate = currentRate;
+    applyPreservesPitch(audio);
+    if (pendingSeek !== null) {
+      var target = pendingSeek;
+      if (Number.isFinite(audio.duration) && audio.duration > 1) {
+        target = Math.min(target, audio.duration - 0.3);
+      }
+      try { audio.currentTime = Math.max(0, target); } catch (_) {}
+      pendingSeek = null;
+    }
+    syncToAudioTime(false);
+    updateTimeReadout();
+    updateMediaPositionState(true);
+  });
+
+  audio.addEventListener('play', function () {
+    audio.playbackRate = currentRate;
+    applyPreservesPitch(audio);
+    setPlayerError('');
+    updatePlayButton();
+    startPlayLoop();
+    updateMediaPositionState(true);
+  });
+
+  audio.addEventListener('pause', function () {
+    stopPlayLoop();
+    updatePlayButton();
+    savePosition(true);
+    updateMediaPositionState(true);
+  });
+
+  audio.addEventListener('timeupdate', function () {
+    syncToAudioTime(true);
+    savePosition(false);
+  });
+
+  audio.addEventListener('seeked', function () {
+    syncToAudioTime(true);
+    savePosition(true);
+    updateMediaPositionState(true);
+  });
+
+  audio.addEventListener('ratechange', function () {
+    updateMediaPositionState(true);
+  });
+
+  audio.addEventListener('ended', function () {
+    stopPlayLoop();
+    if (repeatArticle && repeatTarget) {
+      audio.currentTime = repeatTarget.start;
+      setCurrentLine(findLineIndexByTime(repeatTarget.start), true);
+      audio.play().catch(function () {});
+      return;
+    }
+    if (currentFlatIndex + 1 < flatItems.length) {
+      openItem(currentFlatIndex + 1, null, true);
+    } else {
+      updatePlayButton();
+      savePosition(true);
+      updateMediaPositionState(true);
+    }
+  });
+
+  audio.addEventListener('error', function () {
+    if (playerView.hidden) return;
+    stopPlayLoop();
+    updatePlayButton();
+    setPlayerError('오디오 파일을 불러오지 못했습니다.');
+  });
+
+  window.addEventListener('resize', function () {
+    if (!playerView.hidden) {
+      updateViewportPadding();
+      if (currentLineIdx >= 0) scrollToLine(currentLineIdx, false);
+    }
+  });
+
+  window.addEventListener('pagehide', function () {
+    savePosition(true);
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      savePosition(true);
+    } else if (!playerView.hidden) {
+      syncToAudioTime(false);
+      if (!audio.paused && !audio.ended) startPlayLoop();
+    }
+  });
+
+  // 키보드 단축키 (PC, 키보드 연결한 아이패드)
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.altKey) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var sheetOpen = !articleSheet.hidden || !speedSheet.hidden || !keysSheet.hidden;
+    if (e.key === '?' && !playerView.hidden) {
+      var wasOpen = !keysSheet.hidden;
+      closeSheets();
+      keysSheet.hidden = wasOpen;
+      e.preventDefault();
+      return;
+    }
+    if (e.ctrlKey) {
+      if (playerView.hidden || sheetOpen) return;
+      var nextKey = e.key === 'ArrowRight' || e.key === 'ArrowDown';
+      var prevKey = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
+      if (nextKey && currentFlatIndex + 1 < flatItems.length) { openItem(currentFlatIndex + 1, null, true); e.preventDefault(); }
+      else if (prevKey && currentFlatIndex > 0) { openItem(currentFlatIndex - 1, null, true); e.preventDefault(); }
+      else if (nextKey || prevKey) e.preventDefault();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (sheetOpen) closeSheets();
+      else if (!playerView.hidden) document.getElementById('back-btn').click();
+      e.preventDefault();
+      return;
+    }
+    if (playerView.hidden || sheetOpen) return;
+    var click = function (id) { document.getElementById(id).click(); };
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    var handled = true;
+    switch (k) {
+      case ' ': case 'k': click('play-pause-btn'); break;
+      case 'ArrowLeft': case 'ArrowUp': if (e.shiftKey) seekBy(-5); else click('prev-line-btn'); break;
+      case 'ArrowRight': case 'ArrowDown': if (e.shiftKey) seekBy(5); else click('next-line-btn'); break;
+      case '-': case '[': applyRate(Math.max(0.7, Math.round((currentRate - 0.1) * 10) / 10)); break;
+      case '=': case '+': case ']': applyRate(Math.min(2.0, Math.round((currentRate + 0.1) * 10) / 10)); break;
+      case 'l': click('articles-btn'); break;
+      case 'r': click('repeat-btn'); break;
+      case 'h': click('hide-btn'); break;
+      default: handled = false;
+    }
+    if (handled) {
+      e.preventDefault();
+      // 버튼에 포커스가 남아 있으면 Space/Enter가 그 버튼을 한 번 더 누르지 않게
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
+    }
+  });
+
+  applyRate(currentRate);
+  setupMediaSessionHandlers();
+  loadManifest();
+})();
+</script>
+</body>
+</html>

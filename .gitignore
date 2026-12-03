@@ -1,0 +1,6 @@
+*.pdf
+*key*
+temp/
+*.txt
+*.tmp
+sync.ps1

@@ -1,0 +1,576 @@
+{
+    "groups":  [
+                   {
+                       "name":  "행정법",
+                       "items":  [
+                                     {
+                                         "title":  "헌법 제11-34조",
+                                         "json":  "data/행정법/헌법 11-34.json",
+                                         "audio":  "audio/행정법/헌법 11-34.mp3",
+                                         "minutes":  4.1
+                                     },
+                                     {
+                                         "title":  "행소법 제2-12조",
+                                         "json":  "data/행정법/행소법 02-12.json",
+                                         "audio":  "audio/행정법/행소법 02-12.mp3",
+                                         "minutes":  4.7
+                                     },
+                                     {
+                                         "title":  "행소법 제13-20조",
+                                         "json":  "data/행정법/행소법 13-20.json",
+                                         "audio":  "audio/행정법/행소법 13-20.mp3",
+                                         "minutes":  4.7
+                                     },
+                                     {
+                                         "title":  "행소법 제21-28조",
+                                         "json":  "data/행정법/행소법 21-28.json",
+                                         "audio":  "audio/행정법/행소법 21-28.mp3",
+                                         "minutes":  4.8
+                                     },
+                                     {
+                                         "title":  "행소법 제29-36조",
+                                         "json":  "data/행정법/행소법 29-36.json",
+                                         "audio":  "audio/행정법/행소법 29-36.mp3",
+                                         "minutes":  3.1
+                                     },
+                                     {
+                                         "title":  "행소법 제37-44조",
+                                         "json":  "data/행정법/행소법 37-44.json",
+                                         "audio":  "audio/행정법/행소법 37-44.mp3",
+                                         "minutes":  2.0
+                                     },
+                                     {
+                                         "title":  "행소규칙 제6-20조",
+                                         "json":  "data/행정법/행소규칙 06-20.json",
+                                         "audio":  "audio/행정법/행소규칙 06-20.mp3",
+                                         "minutes":  3.3
+                                     },
+                                     {
+                                         "title":  "행절법 제1-23조",
+                                         "json":  "data/행정법/행절법 01-23.json",
+                                         "audio":  "audio/행정법/행절법 01-23.mp3",
+                                         "minutes":  7.9
+                                     },
+                                     {
+                                         "title":  "행절법 제24-40조의4",
+                                         "json":  "data/행정법/행절법 24-40의4.json",
+                                         "audio":  "audio/행정법/행절법 24-40의4.mp3",
+                                         "minutes":  5.1
+                                     },
+                                     {
+                                         "title":  "행기법 제1-9조",
+                                         "json":  "data/행정법/행기법 01-09.json",
+                                         "audio":  "audio/행정법/행기법 01-09.mp3",
+                                         "minutes":  3.0
+                                     },
+                                     {
+                                         "title":  "행기법 제10-15조",
+                                         "json":  "data/행정법/행기법 10-15.json",
+                                         "audio":  "audio/행정법/행기법 10-15.mp3",
+                                         "minutes":  3.0
+                                     },
+                                     {
+                                         "title":  "행기법 제17-24조",
+                                         "json":  "data/행정법/행기법 17-24.json",
+                                         "audio":  "audio/행정법/행기법 17-24.mp3",
+                                         "minutes":  4.5
+                                     },
+                                     {
+                                         "title":  "행기법 제25-37조",
+                                         "json":  "data/행정법/행기법 25-37.json",
+                                         "audio":  "audio/행정법/행기법 25-37.mp3",
+                                         "minutes":  6.4
+                                     },
+                                     {
+                                         "title":  "행심법 제2-23조",
+                                         "json":  "data/행정법/행심법 02-23.json",
+                                         "audio":  "audio/행정법/행심법 02-23.mp3",
+                                         "minutes":  5.1
+                                     },
+                                     {
+                                         "title":  "행심법 제27-44조",
+                                         "json":  "data/행정법/행심법 27-44.json",
+                                         "audio":  "audio/행정법/행심법 27-44.mp3",
+                                         "minutes":  5.4
+                                     },
+                                     {
+                                         "title":  "행심법 제47-58조",
+                                         "json":  "data/행정법/행심법 47-58.json",
+                                         "audio":  "audio/행정법/행심법 47-58.mp3",
+                                         "minutes":  5.0
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "토보법",
+                       "items":  [
+                                     {
+                                         "title":  "토보법 제1-6조",
+                                         "json":  "data/토보법/01_토보법 01-06.json",
+                                         "audio":  "audio/토보법/01_토보법 01-06.mp3",
+                                         "minutes":  6.4
+                                     },
+                                     {
+                                         "title":  "토보법 제9-12조",
+                                         "json":  "data/토보법/01_토보법 09-12.json",
+                                         "audio":  "audio/토보법/01_토보법 09-12.mp3",
+                                         "minutes":  5.0
+                                     },
+                                     {
+                                         "title":  "토보법 제13-20조",
+                                         "json":  "data/토보법/01_토보법 13-20.json",
+                                         "audio":  "audio/토보법/01_토보법 13-20.mp3",
+                                         "minutes":  5.6
+                                     },
+                                     {
+                                         "title":  "토보법 제21-24조",
+                                         "json":  "data/토보법/01_토보법 21-24.json",
+                                         "audio":  "audio/토보법/01_토보법 21-24.mp3",
+                                         "minutes":  6.0
+                                     },
+                                     {
+                                         "title":  "토보법 제24조의2-28조",
+                                         "json":  "data/토보법/01_토보법 24의2-28.json",
+                                         "audio":  "audio/토보법/01_토보법 24의2-28.mp3",
+                                         "minutes":  5.6
+                                     },
+                                     {
+                                         "title":  "토보법 제29-37조",
+                                         "json":  "data/토보법/01_토보법 29-37.json",
+                                         "audio":  "audio/토보법/01_토보법 29-37.mp3",
+                                         "minutes":  5.9
+                                     },
+                                     {
+                                         "title":  "토보법 제38-43조",
+                                         "json":  "data/토보법/01_토보법 38-43.json",
+                                         "audio":  "audio/토보법/01_토보법 38-43.mp3",
+                                         "minutes":  5.8
+                                     },
+                                     {
+                                         "title":  "토보법 제44-64조",
+                                         "json":  "data/토보법/01_토보법 44-64.json",
+                                         "audio":  "audio/토보법/01_토보법 44-64.mp3",
+                                         "minutes":  13.3
+                                     },
+                                     {
+                                         "title":  "토보법 제65-70조",
+                                         "json":  "data/토보법/01_토보법 65-70.json",
+                                         "audio":  "audio/토보법/01_토보법 65-70.mp3",
+                                         "minutes":  6.3
+                                     },
+                                     {
+                                         "title":  "토보법 제71-74조",
+                                         "json":  "data/토보법/01_토보법 71-74.json",
+                                         "audio":  "audio/토보법/01_토보법 71-74.mp3",
+                                         "minutes":  4.3
+                                     },
+                                     {
+                                         "title":  "토보법 제75-77조",
+                                         "json":  "data/토보법/01_토보법 75-77.json",
+                                         "audio":  "audio/토보법/01_토보법 75-77.mp3",
+                                         "minutes":  5.2
+                                     },
+                                     {
+                                         "title":  "토보법 제78-79조",
+                                         "json":  "data/토보법/01_토보법 78-79.json",
+                                         "audio":  "audio/토보법/01_토보법 78-79.mp3",
+                                         "minutes":  5.6
+                                     },
+                                     {
+                                         "title":  "토보법 제80-87조",
+                                         "json":  "data/토보법/01_토보법 80-87.json",
+                                         "audio":  "audio/토보법/01_토보법 80-87.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "토보법 제88-92조",
+                                         "json":  "data/토보법/01_토보법 88-92.json",
+                                         "audio":  "audio/토보법/01_토보법 88-92.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제1-8조",
+                                         "json":  "data/토보법/02_토보법 시행령 01-08.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 01-08.mp3",
+                                         "minutes":  6.7
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제10-11조의3",
+                                         "json":  "data/토보법/02_토보법 시행령 10-11의3.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 10-11의3.mp3",
+                                         "minutes":  6.0
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제12-19조",
+                                         "json":  "data/토보법/02_토보법 시행령 12-19.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 12-19.mp3",
+                                         "minutes":  7.2
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제22-27조",
+                                         "json":  "data/토보법/02_토보법 시행령 22-27.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 22-27.mp3",
+                                         "minutes":  6.3
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제27조의2-31조",
+                                         "json":  "data/토보법/02_토보법 시행령 27의2-31.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 27의2-31.mp3",
+                                         "minutes":  6.3
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제32-38조의2",
+                                         "json":  "data/토보법/02_토보법 시행령 32-38의2.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 32-38의2.mp3",
+                                         "minutes":  5.9
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제39-40조",
+                                         "json":  "data/토보법/02_토보법 시행령 39-40.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 39-40.mp3",
+                                         "minutes":  5.1
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제41-42조",
+                                         "json":  "data/토보법/02_토보법 시행령 41-42.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 41-42.mp3",
+                                         "minutes":  6.0
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제43-44조",
+                                         "json":  "data/토보법/02_토보법 시행령 43-44.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 43-44.mp3",
+                                         "minutes":  5.2
+                                     },
+                                     {
+                                         "title":  "토보법 시행령 제44조의2-50조의2",
+                                         "json":  "data/토보법/02_토보법 시행령 44의2-50의2.json",
+                                         "audio":  "audio/토보법/02_토보법 시행령 44의2-50의2.mp3",
+                                         "minutes":  7.0
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제2-15조의3",
+                                         "json":  "data/토보법/03_토보법 시행규칙 02-15의3.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 02-15의3.mp3",
+                                         "minutes":  6.1
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제16-17조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 16-17.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 16-17.mp3",
+                                         "minutes":  5.4
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제18-25조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 18-25.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 18-25.mp3",
+                                         "minutes":  5.8
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제26-31조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 26-31.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 26-31.mp3",
+                                         "minutes":  5.2
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제32-36조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 32-36.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 32-36.mp3",
+                                         "minutes":  5.1
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제37-38조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 37-38.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 37-38.mp3",
+                                         "minutes":  4.2
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제39-42조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 39-42.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 39-42.mp3",
+                                         "minutes":  5.4
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제43-46조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 43-46.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 43-46.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제47조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 47.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 47.mp3",
+                                         "minutes":  3.7
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제48조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 48.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 48.mp3",
+                                         "minutes":  6.8
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제49-53조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 49-53.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 49-53.mp3",
+                                         "minutes":  5.0
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제54-57조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 54-57.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 54-57.mp3",
+                                         "minutes":  5.3
+                                     },
+                                     {
+                                         "title":  "토보법 시행규칙 제58-65조",
+                                         "json":  "data/토보법/03_토보법 시행규칙 58-65.json",
+                                         "audio":  "audio/토보법/03_토보법 시행규칙 58-65.mp3",
+                                         "minutes":  5.8
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "부공법",
+                       "items":  [
+                                     {
+                                         "title":  "부공법 제1-7조",
+                                         "json":  "data/부공법/01_부공법 01-07.json",
+                                         "audio":  "audio/부공법/01_부공법 01-07.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "부공법 제8-12조",
+                                         "json":  "data/부공법/01_부공법 08-12.json",
+                                         "audio":  "audio/부공법/01_부공법 08-12.mp3",
+                                         "minutes":  6.0
+                                     },
+                                     {
+                                         "title":  "부공법 제13-16조",
+                                         "json":  "data/부공법/01_부공법 13-16.json",
+                                         "audio":  "audio/부공법/01_부공법 13-16.mp3",
+                                         "minutes":  4.8
+                                     },
+                                     {
+                                         "title":  "부공법 제17-19조",
+                                         "json":  "data/부공법/01_부공법 17-19.json",
+                                         "audio":  "audio/부공법/01_부공법 17-19.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "부공법 제20조",
+                                         "json":  "data/부공법/01_부공법 20.json",
+                                         "audio":  "audio/부공법/01_부공법 20.mp3",
+                                         "minutes":  2.7
+                                     },
+                                     {
+                                         "title":  "부공법 제21조",
+                                         "json":  "data/부공법/01_부공법 21.json",
+                                         "audio":  "audio/부공법/01_부공법 21.mp3",
+                                         "minutes":  4.1
+                                     },
+                                     {
+                                         "title":  "부공법 제22-23조",
+                                         "json":  "data/부공법/01_부공법 22-23.json",
+                                         "audio":  "audio/부공법/01_부공법 22-23.mp3",
+                                         "minutes":  3.6
+                                     },
+                                     {
+                                         "title":  "부공법 제24-26조의2",
+                                         "json":  "data/부공법/01_부공법 24-26의2.json",
+                                         "audio":  "audio/부공법/01_부공법 24-26의2.mp3",
+                                         "minutes":  6.6
+                                     },
+                                     {
+                                         "title":  "부공법 제27-30조",
+                                         "json":  "data/부공법/01_부공법 27-30.json",
+                                         "audio":  "audio/부공법/01_부공법 27-30.mp3",
+                                         "minutes":  4.6
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제2-6조",
+                                         "json":  "data/부공법/02_부공법 시행령 02-06.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 02-06.mp3",
+                                         "minutes":  4.7
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제7-10조",
+                                         "json":  "data/부공법/02_부공법 시행령 07-10.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 07-10.mp3",
+                                         "minutes":  6.1
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제13-18조",
+                                         "json":  "data/부공법/02_부공법 시행령 13-18.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 13-18.mp3",
+                                         "minutes":  6.4
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제19-27조",
+                                         "json":  "data/부공법/02_부공법 시행령 19-27.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 19-27.mp3",
+                                         "minutes":  5.9
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제28-35조",
+                                         "json":  "data/부공법/02_부공법 시행령 28-35.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 28-35.mp3",
+                                         "minutes":  6.7
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제36-42조",
+                                         "json":  "data/부공법/02_부공법 시행령 36-42.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 36-42.mp3",
+                                         "minutes":  5.1
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제43-46조",
+                                         "json":  "data/부공법/02_부공법 시행령 43-46.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 43-46.mp3",
+                                         "minutes":  6.1
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제47-60조",
+                                         "json":  "data/부공법/02_부공법 시행령 47-60.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 47-60.mp3",
+                                         "minutes":  5.9
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제64-69조",
+                                         "json":  "data/부공법/02_부공법 시행령 64-69.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 64-69.mp3",
+                                         "minutes":  5
+                                     },
+                                     {
+                                         "title":  "부공법 시행령 제71-74조의2",
+                                         "json":  "data/부공법/02_부공법 시행령 71-74의2.json",
+                                         "audio":  "audio/부공법/02_부공법 시행령 71-74의2.mp3",
+                                         "minutes":  7.5
+                                     },
+                                     {
+                                         "title":  "부공법 시행규칙 제3-32조",
+                                         "json":  "data/부공법/03_부공법 시행규칙 03-32.json",
+                                         "audio":  "audio/부공법/03_부공법 시행규칙 03-32.mp3",
+                                         "minutes":  5.4
+                                     }
+                                 ]
+                   },
+                   {
+                       "name":  "감평법",
+                       "items":  [
+                                     {
+                                         "title":  "감평법 제1-6조",
+                                         "json":  "data/감평법/01_감평법 01-06.json",
+                                         "audio":  "audio/감평법/01_감평법 01-06.mp3",
+                                         "minutes":  5.5
+                                     },
+                                     {
+                                         "title":  "감평법 제7-12조",
+                                         "json":  "data/감평법/01_감평법 07-12.json",
+                                         "audio":  "audio/감평법/01_감평법 07-12.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "감평법 제13-18조",
+                                         "json":  "data/감평법/01_감평법 13-18.json",
+                                         "audio":  "audio/감평법/01_감평법 13-18.mp3",
+                                         "minutes":  5.3
+                                     },
+                                     {
+                                         "title":  "감평법 제19-23조",
+                                         "json":  "data/감평법/01_감평법 19-23.json",
+                                         "audio":  "audio/감평법/01_감평법 19-23.mp3",
+                                         "minutes":  5.3
+                                     },
+                                     {
+                                         "title":  "감평법 제24-28조의2",
+                                         "json":  "data/감평법/01_감평법 24-28의2.json",
+                                         "audio":  "audio/감평법/01_감평법 24-28의2.mp3",
+                                         "minutes":  6.4
+                                     },
+                                     {
+                                         "title":  "감평법 제29-31조",
+                                         "json":  "data/감평법/01_감평법 29-31.json",
+                                         "audio":  "audio/감평법/01_감평법 29-31.mp3",
+                                         "minutes":  4.7
+                                     },
+                                     {
+                                         "title":  "감평법 제32-36조",
+                                         "json":  "data/감평법/01_감평법 32-36.json",
+                                         "audio":  "audio/감평법/01_감평법 32-36.mp3",
+                                         "minutes":  6.0
+                                     },
+                                     {
+                                         "title":  "감평법 제37-39조",
+                                         "json":  "data/감평법/01_감평법 37-39.json",
+                                         "audio":  "audio/감평법/01_감평법 37-39.mp3",
+                                         "minutes":  5.4
+                                     },
+                                     {
+                                         "title":  "감평법 제39조의2-43조",
+                                         "json":  "data/감평법/01_감평법 39의2-43.json",
+                                         "audio":  "audio/감평법/01_감평법 39의2-43.mp3",
+                                         "minutes":  6.0
+                                     },
+                                     {
+                                         "title":  "감평법 제44-52조",
+                                         "json":  "data/감평법/01_감평법 44-52.json",
+                                         "audio":  "audio/감평법/01_감평법 44-52.mp3",
+                                         "minutes":  8.6
+                                     },
+                                     {
+                                         "title":  "감평법 시행령 제2-5조",
+                                         "json":  "data/감평법/02_감평법 시행령 02-05.json",
+                                         "audio":  "audio/감평법/02_감평법 시행령 02-05.mp3",
+                                         "minutes":  5.4
+                                     },
+                                     {
+                                         "title":  "감평법 시행령 제6-7조의4",
+                                         "json":  "data/감평법/02_감평법 시행령 06-07의4.json",
+                                         "audio":  "audio/감평법/02_감평법 시행령 06-07의4.mp3",
+                                         "minutes":  4.7
+                                     },
+                                     {
+                                         "title":  "감평법 시행령 제8-16조의2",
+                                         "json":  "data/감평법/02_감평법 시행령 08-16의2.json",
+                                         "audio":  "audio/감평법/02_감평법 시행령 08-16의2.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "감평법 시행령 제17-25조",
+                                         "json":  "data/감평법/02_감평법 시행령 17-25.json",
+                                         "audio":  "audio/감평법/02_감평법 시행령 17-25.mp3",
+                                         "minutes":  6.2
+                                     },
+                                     {
+                                         "title":  "감평법 시행령 제26-36조의2",
+                                         "json":  "data/감평법/02_감평법 시행령 26-36의2.json",
+                                         "audio":  "audio/감평법/02_감평법 시행령 26-36의2.mp3",
+                                         "minutes":  6.5
+                                     },
+                                     {
+                                         "title":  "감평법 시행령 제36조의3-40조",
+                                         "json":  "data/감평법/02_감평법 시행령 36의3-40.json",
+                                         "audio":  "audio/감평법/02_감평법 시행령 36의3-40.mp3",
+                                         "minutes":  6.1
+                                     },
+                                     {
+                                         "title":  "감평법 시행령 제40조의2-51조",
+                                         "json":  "data/감평법/02_감평법 시행령 40의2-51.json",
+                                         "audio":  "audio/감평법/02_감평법 시행령 40의2-51.mp3",
+                                         "minutes":  5.7
+                                     },
+                                     {
+                                         "title":  "감평법 시행규칙 제2-7조",
+                                         "json":  "data/감평법/03_감평법 시행규칙 02-07.json",
+                                         "audio":  "audio/감평법/03_감평법 시행규칙 02-07.mp3",
+                                         "minutes":  6.5
+                                     },
+                                     {
+                                         "title":  "감평법 시행규칙 제14-25조",
+                                         "json":  "data/감평법/03_감평법 시행규칙 14-25.json",
+                                         "audio":  "audio/감평법/03_감평법 시행규칙 14-25.mp3",
+                                         "minutes":  4.4
+                                     }
+                                 ]
+                   }
+               ]
+}
