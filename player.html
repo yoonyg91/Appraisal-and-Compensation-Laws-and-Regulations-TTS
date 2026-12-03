@@ -424,6 +424,18 @@
   }
 
   .blk.sub { margin-left: 1em; }
+  /* 장·절 제목 줄 */
+  .para.chap { color: #e9c46a; font-weight: 700; margin-top: 14px; }
+  .para.chap .line-item.read { color: rgba(233, 196, 106, 0.45); }
+  /* 구간 반복 범위 표시 */
+  .para.in-range { box-shadow: inset 3px 0 0 #4dabf7; }
+  .para.in-range.has-current { box-shadow: inset 3px 0 0 var(--yellow-strong), inset 6px 0 0 #4dabf7; }
+  .para.range-pick { outline: 2px dashed #4dabf7; outline-offset: -2px; }
+  #range-hint {
+    position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 52px); transform: translateX(-50%);
+    z-index: 50; padding: 8px 16px; border-radius: 999px; background: #1c3b57; color: #d0ebff;
+    font-size: 15px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.4); pointer-events: none;
+  }
   .para.lv1 { margin-left: 1.2em; }
   .para.lv2 { margin-left: 2.4em; }
   .para.lv3 { margin-left: 3.6em; }
@@ -809,6 +821,10 @@
         <span class="ctrl-icon">↻</span>
         <span>조문반복</span>
       </button>
+      <button id="range-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="구간 반복">
+        <span class="ctrl-icon">⇆</span>
+        <span>구간반복</span>
+      </button>
       <button id="hide-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="암기 가리기">
         <span class="ctrl-icon">◐</span>
         <span>가리기</span>
@@ -856,6 +872,7 @@
         <tr><td><kbd>]</kbd> 또는 <kbd>+</kbd></td><td>속도 0.1 빠르게</td></tr>
         <tr><td><kbd>L</kbd></td><td>조문 목록</td></tr>
         <tr><td><kbd>R</kbd></td><td>현재 조문 반복</td></tr>
+        <tr><td><kbd>A</kbd></td><td>구간 반복 (시작·끝 문단을 눌러 지정, 다시 누르면 끔)</td></tr>
         <tr><td><kbd>H</kbd></td><td>글자 가리기</td></tr>
         <tr><td><kbd>?</kbd></td><td>이 안내 열기 / 닫기</td></tr>
         <tr><td><kbd>Esc</kbd></td><td>창 닫기, 없으면 목록으로</td></tr>
@@ -872,6 +889,8 @@
     border-radius: 6px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; text-align: center; }
   #keys-btn { margin-left: 8px; }
 </style>
+
+<div id="range-hint" hidden></div>
 
 <audio id="audio" playsinline preload="metadata"></audio>
 
@@ -1244,7 +1263,7 @@
   }
 
   function handleRepeatCheck(t) {
-    if (!repeatArticle || !repeatTarget) return false;
+    if (!(repeatArticle || rangeMode === 3) || !repeatTarget) return false;
     if (repeatTarget.end > repeatTarget.start && t >= repeatTarget.end) {
       audio.currentTime = repeatTarget.start;
       var newIdx = findLineIndexByTime(repeatTarget.start);
@@ -1399,7 +1418,8 @@
         .replace(/^(제\d+조(?:의\d+)?)\.(\s|$)/, '$1$2');
       // 조문 제목 줄("제1조. 목적.")은 제목 끝 마침표도 뺀다
       if (/^제\d+조(의\d+)?\.(\s|$)/.test(t)) lines[i].text = lines[i].text.replace(/\.\s*$/, '');
-      var isHead = /^제\d+조(의\d+)?\.(\s|$)/.test(t);
+      var isChap = !!lines[i].head; // 장·절 제목 줄
+      var isHead = isChap || /^제\d+조(의\d+)?\.(\s|$)/.test(t);
       if (i === 0 || isHead) level = 0;
       else if (/^제\d+항\./.test(t)) level = 1;
       else if (/^제\d+호(의\d+)?\./.test(t)) level = 2;
@@ -1407,7 +1427,7 @@
       else if (prevHead) level = 1;
       if (level >= 0 || !para) {
         para = document.createElement('div');
-        para.className = 'para lv' + Math.max(level, 0);
+        para.className = 'para lv' + Math.max(level, 0) + (isChap || i === 0 ? ' chap' : '');
         frag.appendChild(para);
         blk = newBlock(para, lines[i].text, false);
         subNo = 1;
@@ -1441,8 +1461,77 @@
     }
     linesList.appendChild(frag);
     measurePara.remove();
+    applyRangeClasses();
     updateViewportPadding();
   }
+
+  // ---------- 구간 반복: 버튼 → 시작 문단 누르기 → 끝 문단 누르기 ----------
+  // rangeMode 0: 꺼짐, 1: 시작 고르는 중, 2: 끝 고르는 중, 3: 반복 중
+  var rangeMode = 0, rangeStart = -1, rangeEnd = -1;
+  var rangeBtn = document.getElementById('range-btn');
+  var rangeHint = document.getElementById('range-hint');
+  var rangeHintTimer = 0;
+  function showRangeHint(msg, ms) {
+    clearTimeout(rangeHintTimer);
+    rangeHint.textContent = msg;
+    rangeHint.hidden = !msg;
+    if (msg && ms) rangeHintTimer = setTimeout(function () { rangeHint.hidden = true; }, ms);
+  }
+  function paraRangeOf(idx) {
+    // 누른 줄이 속한 문단 전체(첫 줄~끝 줄)
+    var el = lineEls[idx];
+    var p = el && el.closest('.para');
+    if (!p) return [idx, idx];
+    var ids = Array.prototype.map.call(p.querySelectorAll('.line-item'), function (x) { return +x.dataset.idx; });
+    return [Math.min.apply(null, ids), Math.max.apply(null, ids)];
+  }
+  function applyRangeClasses() {
+    var paras = linesList.querySelectorAll('.para');
+    for (var i = 0; i < paras.length; i++) {
+      var first = paras[i].querySelector('.line-item');
+      var idx = first ? +first.dataset.idx : -1;
+      paras[i].classList.toggle('in-range', rangeMode === 3 && idx >= rangeStart && idx <= rangeEnd);
+      paras[i].classList.toggle('range-pick', rangeMode === 2 && idx >= rangeStart && idx <= rangeEnd);
+    }
+  }
+  function updateRangeBtn() {
+    rangeBtn.classList.toggle('active', rangeMode !== 0);
+    rangeBtn.setAttribute('aria-pressed', String(rangeMode !== 0));
+  }
+  function clearRange() {
+    if (rangeMode === 3) repeatTarget = null;
+    rangeMode = 0; rangeStart = rangeEnd = -1;
+    showRangeHint('');
+    if (rangeBtn) updateRangeBtn();
+    if (linesList) applyRangeClasses();
+  }
+  function toggleRange() {
+    if (!currentLines.length) return;
+    if (rangeMode !== 0) { clearRange(); showRangeHint('구간 반복 끔', 1200); return; }
+    if (repeatArticle) repeatBtn.click(); // 조문 반복과 동시에 켜지지 않게
+    rangeMode = 1;
+    updateRangeBtn();
+    showRangeHint('구간 시작 문단을 누르세요');
+  }
+  function pickRange(idx) {
+    var r = paraRangeOf(idx);
+    if (rangeMode === 1) {
+      rangeStart = r[0]; rangeEnd = r[1]; rangeMode = 2;
+      applyRangeClasses();
+      showRangeHint('구간 끝 문단을 누르세요');
+      return;
+    }
+    // rangeMode === 2: 끝 문단 (시작보다 앞을 눌러도 순서를 바로잡는다)
+    var s = Math.min(rangeStart, r[0]), e = Math.max(rangeEnd, r[1]);
+    rangeStart = s; rangeEnd = e; rangeMode = 3;
+    repeatTarget = { start: currentLines[s].start, end: currentLines[e].end };
+    applyRangeClasses();
+    var a1 = currentLines[s].article || '', a2 = currentLines[e].article || '';
+    showRangeHint('구간 반복: ' + (a1 === a2 ? a1 : a1 + ' ~ ' + a2), 2000);
+    if (audio.currentTime < repeatTarget.start || audio.currentTime >= repeatTarget.end) seekToTime(repeatTarget.start, false);
+    if (audio.paused) audio.play().catch(function () {});
+  }
+  rangeBtn.addEventListener('click', toggleRange);
 
   // 번호("①", "1.", "가.", "1)") 뒤 글자에 둘째 행부터 맞추는 내어쓰기 블록
   var labelWidthCache = {};
@@ -1569,6 +1658,7 @@
     activeCharSpans = [];
     revealedLineIdx = -1;
     repeatTarget = null;
+    clearRange();
     updateViewportPadding();
 
     pendingSeek = (resumeState && typeof resumeState.time === 'number' && resumeState.time > 0)
@@ -1904,6 +1994,8 @@
     var idx = parseInt(row.dataset.idx, 10);
     if (Number.isNaN(idx) || !currentLines[idx]) return;
 
+    if (rangeMode === 1 || rangeMode === 2) { pickRange(idx); return; }
+
     if (hideTextMode && idx === currentLineIdx && revealedLineIdx !== idx) {
       revealedLineIdx = idx;
       applyHiddenClasses();
@@ -1977,6 +2069,7 @@
   });
 
   repeatBtn.addEventListener('click', function () {
+    if (!repeatArticle && rangeMode !== 0) clearRange(); // 구간 반복과 동시에 켜지지 않게
     repeatArticle = !repeatArticle;
     repeatBtn.classList.toggle('active', repeatArticle);
     repeatBtn.setAttribute('aria-pressed', String(repeatArticle));
@@ -2045,7 +2138,7 @@
 
   audio.addEventListener('ended', function () {
     stopPlayLoop();
-    if (repeatArticle && repeatTarget) {
+    if ((repeatArticle || rangeMode === 3) && repeatTarget) {
       audio.currentTime = repeatTarget.start;
       setCurrentLine(findLineIndexByTime(repeatTarget.start), true);
       audio.play().catch(function () {});
@@ -2109,7 +2202,8 @@
       return;
     }
     if (e.key === 'Escape') {
-      if (sheetOpen) closeSheets();
+      if (rangeMode === 1 || rangeMode === 2) { clearRange(); showRangeHint('구간 선택 취소', 1200); }
+      else if (sheetOpen) closeSheets();
       else if (!playerView.hidden) document.getElementById('back-btn').click();
       e.preventDefault();
       return;
@@ -2126,6 +2220,7 @@
       case '=': case '+': case ']': applyRate(Math.min(2.0, Math.round((currentRate + 0.1) * 10) / 10)); break;
       case 'l': click('articles-btn'); break;
       case 'r': click('repeat-btn'); break;
+      case 'a': click('range-btn'); break;
       case 'h': click('hide-btn'); break;
       default: handled = false;
     }
