@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="법조문">
 <meta name="theme-color" content="#111113">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23111113'/%3E%3Crect x='22' y='22' width='136' height='136' rx='26' fill='%231c1c21' stroke='%23ffd43b' stroke-width='4'/%3E%3Ctext x='90' y='112' text-anchor='middle' font-size='78' font-weight='700' font-family='-apple-system,sans-serif' fill='%23ffd43b'%3E%EB%B2%95%3C/text%3E%3C/svg%3E">
-<title>법조문 낭독</title>
+<title>법규 법조문 TTS</title>
 <style>
   :root {
     --bg: #111113;
@@ -747,7 +747,7 @@
 
 <main id="home-view">
   <header class="home-header">
-    <h1 class="home-title">법조문 낭독</h1>
+    <h1 class="home-title">법규 법조문 TTS</h1>
     <span class="home-sub">목록에서 선택해 듣기</span>
   </header>
 
@@ -1570,7 +1570,7 @@
       navigator.mediaSession.metadata = new MediaMetadata({
         title: entry.item.title,
         artist: entry.groupName,
-        album: '법조문 낭독'
+        album: '법규 법조문 TTS'
       });
     } catch (_) {}
   }
