@@ -184,6 +184,53 @@
     gap: 8px;
   }
 
+  /* 접고 펼치는 목록 */
+  .fold > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::before {
+    content: '▸';
+    display: inline-block;
+    width: 1em;
+    color: var(--yellow);
+    transition: transform 0.15s;
+  }
+  .fold[open] > summary::before { transform: rotate(90deg); }
+  .fold-title { flex: 1; }
+  .fold-count {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .fold-group { margin-bottom: 10px; }
+  .fold-group > summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+  .fold-law { margin: 6px 0 0 14px; }
+  .fold-law > summary {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .fold-law > .item-list { margin: 6px 0 10px 18px; }
+  .fold > summary:active { background: var(--surface-2); }
+
   .item-btn {
     width: 100%;
     min-height: 54px;
@@ -1633,46 +1680,93 @@
     resumeBtn.hidden = false;
   }
 
+  // 접고 펼치는 목록: 과목(행정법) > 법령(헌법, 토보법 시행령 …) > 파일
+  var OPEN_KEY = 'law_reader_open_v1';
+  function loadOpenState() {
+    try { return JSON.parse(localStorage.getItem(OPEN_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveOpenState(st) {
+    try { localStorage.setItem(OPEN_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function totalLabel(items) {
+    var sum = 0;
+    for (var i = 0; i < items.length; i++) sum += Number(items[i].minutes) || 0;
+    var m = Math.round(sum);
+    var time = m >= 60 ? Math.floor(m / 60) + '시간 ' + (m % 60) + '분' : m + '분';
+    return items.length + '개 · ' + time;
+  }
+  function makeFold(key, title, items, cls, openState) {
+    var d = document.createElement('details');
+    d.className = 'fold ' + cls;
+    d.dataset.key = key;
+    if (openState[key]) d.open = true;
+    var s = document.createElement('summary');
+    var t = document.createElement('span');
+    t.className = 'fold-title';
+    t.textContent = title;
+    var c = document.createElement('span');
+    c.className = 'fold-count';
+    c.textContent = totalLabel(items);
+    s.appendChild(t);
+    s.appendChild(c);
+    d.appendChild(s);
+    d.addEventListener('toggle', function () {
+      var st = loadOpenState();
+      if (d.open) st[key] = 1; else delete st[key];
+      saveOpenState(st);
+    });
+    return d;
+  }
+
   function renderHomeList() {
     homeGroups.textContent = '';
+    var openState = loadOpenState();
     var frag = document.createDocumentFragment();
     for (var g = 0; g < manifestGroups.length; g++) {
       var group = manifestGroups[g];
-      var sec = document.createElement('section');
-      sec.className = 'group-section';
-
-      var h2 = document.createElement('h2');
-      h2.className = 'group-heading';
-      h2.textContent = group.name;
-      sec.appendChild(h2);
-
-      var list = document.createElement('div');
-      list.className = 'item-list';
-
       var items = Array.isArray(group.items) ? group.items : [];
+      var gFold = makeFold(group.name, group.name, items, 'fold-group', openState);
+
+      // 법령 이름("토보법 시행령")별로 묶는다 (제목에서 " 제" 앞부분)
+      var laws = [], byLaw = {};
       for (var i = 0; i < items.length; i++) {
-        var item = items[i];
-        var flatIdx = findFlatIndex(item.json, group.name, item.title);
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'item-btn';
-        btn.dataset.flatIndex = String(flatIdx);
-
-        var tSpan = document.createElement('span');
-        tSpan.className = 'item-title';
-        tSpan.textContent = item.title;
-
-        var mSpan = document.createElement('span');
-        mSpan.className = 'item-minutes';
-        mSpan.textContent = formatMinutes(item.minutes);
-
-        btn.appendChild(tSpan);
-        btn.appendChild(mSpan);
-        list.appendChild(btn);
+        var title = String(items[i].title || '');
+        var cut = title.indexOf(' 제');
+        var law = cut > 0 ? title.slice(0, cut) : title;
+        if (!byLaw[law]) { byLaw[law] = []; laws.push(law); }
+        byLaw[law].push(items[i]);
       }
 
-      sec.appendChild(list);
-      frag.appendChild(sec);
+      for (var L = 0; L < laws.length; L++) {
+        var lawItems = byLaw[laws[L]];
+        var lFold = makeFold(group.name + '/' + laws[L], laws[L], lawItems, 'fold-law', openState);
+        var list = document.createElement('div');
+        list.className = 'item-list';
+        for (var k = 0; k < lawItems.length; k++) {
+          var item = lawItems[k];
+          var flatIdx = findFlatIndex(item.json, group.name, item.title);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'item-btn';
+          btn.dataset.flatIndex = String(flatIdx);
+
+          var tSpan = document.createElement('span');
+          tSpan.className = 'item-title';
+          var full = String(item.title || '');
+          tSpan.textContent = full.indexOf(laws[L] + ' ') === 0 ? full.slice(laws[L].length + 1) : full;
+
+          var mSpan = document.createElement('span');
+          mSpan.className = 'item-minutes';
+          mSpan.textContent = formatMinutes(item.minutes);
+
+          btn.appendChild(tSpan);
+          btn.appendChild(mSpan);
+          list.appendChild(btn);
+        }
+        lFold.appendChild(list);
+        gFold.appendChild(lFold);
+      }
+      frag.appendChild(gFold);
     }
     homeGroups.appendChild(frag);
     renderResumeBanner();
